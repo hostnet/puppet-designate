@@ -62,8 +62,8 @@
 #
 class designate::backend::pdns4 (
   String[1] $api_token,
-  Array[String] $ns_records              = {1 => 'ns1.example.org.'},
-  Array[String] $nameservers             = ['127.0.0.1'],
+  Hash[Integer, String[1]] $ns_records   = { 1 => 'ns1.example.org.' },
+  Array[String[1], 1] $nameservers       = ['127.0.0.1'],
   $ns_port                               = 53,
   Array[String[1], 1] $pdns4_hosts       = ['127.0.0.1'],
   $pdns4_port                            = 53,
